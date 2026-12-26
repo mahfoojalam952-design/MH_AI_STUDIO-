@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MH AI STUDIO</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080b18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  text-align: center;
+  background: linear-gradient(120deg,#111b45,#6326a8);
+}
+
+header h1 {
+  font-size: 30px;
+  color: #00eaff;
+}
+
+header p {
+  margin-top: 8px;
+  color: #ddd;
+}
+
+.container {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 20px;
+}
+
+h2 {
+  color: #00eaff;
+  margin-bottom: 15px;
+}
+
+.card {
+  background: #151b30;
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  border: 1px solid #303c60;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  font-weight: bold;
+}
+
+textarea, select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #536184;
+  background: #080d20;
+  color: white;
+  font-size: 15px;
+}
+
+textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  margin-top: 18px;
+  font-size: 17px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(90deg,#087cf5,#9b28ed);
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+.result {
+  margin-top: 15px;
+  padding: 15px;
+  background: #080d20;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🚀 MH AI STUDIO</h1>
+  <p>Your Personal AI Creative Studio</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🎬 AI Cartoon Video Generator</h2>
+
+    <label>अपनी कहानी लिखें</label>
+    <textarea id="story"
+    placeholder="अपनी कहानी यहाँ लिखें..."></textarea>
+
+    <label>Video Style</label>
+    <select id="style">
+      <option>3D Cartoon Animation</option>
+      <option>Pixar Inspired 3D Style</option>
+      <option>Realistic Cinematic</option>
+      <option>Anime Animation</option>
+    </select>
+
+    <label>Video Language</label>
+    <select id="language">
+      <option>Hindi</option>
+      <option>English</option>
+      <option>Spanish</option>
+    </select>
+
+    <label>Video Format</label>
+    <select id="format">
+      <option>9:16 (YouTube Shorts / Reels)</option>
+      <option>16:9 (YouTube)</option>
+      <option>1:1 (Instagram)</option>
+    </select>
+
+    <button onclick="generate()">
+      ✨ Create AI Video Prompt
+    </button>
+
+    <div class="result" id="result">
+      आपकी वीडियो की जानकारी यहाँ दिखाई देगी।
+    </div>
+
+    <button onclick="copyPrompt()">
+      📋 Copy Prompt
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>🤖 About MH AI</h2>
+    <p>
+      Welcome to MH AI STUDIO.
+      Create amazing stories, 3D cartoons
+      and cinematic video ideas with AI.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 MH AI STUDIO | Made with ❤️
+</footer>
+
+<script>
+let finalPrompt = "";
+
+function generate() {
+  let story = document.getElementById("story").value;
+  let style = document.getElementById("style").value;
+  let language = document.getElementById("language").value;
+  let format = document.getElementById("format").value;
+
+  if (!story.trim()) {
+    alert("पहले अपनी कहानी लिखिए!");
+    return;
+  }
+
+  finalPrompt =
+  "Create a complete animated video.\n\n" +
+  "Story: " + story + "\n\n" +
+  "Visual Style: " + style + "\n" +
+  "Language: " + language + "\n" +
+  "Aspect Ratio: " + format + "\n" +
+  "Keep characters consistent throughout the story. " +
+  "Use cinematic camera movements, beautiful backgrounds, " +
+  "expressive faces and smooth animation.";
+
+  document.getElementById("result").innerText =
+  "आपका AI Video Prompt तैयार है!\n\n" + finalPrompt;
+}
+
+function copyPrompt() {
+  if (!finalPrompt) {
+    alert("पहले Create AI Video Prompt दबाएँ!");
+    return;
+  }
+
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(finalPrompt)
+      .then(() => alert("Prompt Copied!"));
+  } else {
+    alert("Copy सुविधा इस ब्राउज़र में उपलब्ध नहीं है।");
+  }
+}
+</script>
+
+</body>
+</html>
